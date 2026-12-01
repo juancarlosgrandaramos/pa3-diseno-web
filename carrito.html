@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <!-- [C12] metadatos completos: charset, viewport, description, author, keywords, theme-color, Open Graph y favicon -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu pedido | La Tesela, Pollería y Parrillas</title>
+  <meta name="description" content="Revisa tu carrito de La Tesela, aplica cupones de descuento, elige recojo o delivery y confirma tu pedido con número de seguimiento.">
+  <meta name="author" content="Juan Carlos Granda Ramos">
+  <meta name="keywords" content="pollería, pollo a la brasa, parrillas, combos, delivery, Arequipa, carrito de compras, La Tesela, Teselia">
+  <meta name="theme-color" content="#c24a1e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tu pedido | La Tesela, Pollería y Parrillas">
+  <meta property="og:description" content="Revisa tu carrito de La Tesela, aplica cupones de descuento, elige recojo o delivery y confirma tu pedido con número de seguimiento.">
+  <meta property="og:locale" content="es_PE">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- tipografías y estilos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- scripts clásicos con defer (funcionan con doble clic, sin servidor); el orden importa -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/modelos.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="cargando" data-pagina="carrito">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- barra de progreso de lectura (se llena al bajar) -->
+  <progress class="progreso-lectura" id="progreso-lectura" max="100" value="0" aria-label="Progreso de lectura"></progress>
+
+  <!-- encabezado: marca, menú y contador del carrito -->
+  <header class="site-header">
+    <div class="contenedor site-header__inner">
+      <a class="marca" href="index.html">
+        <img class="marca__logo" src="img/favicon.svg" alt="" width="40" height="40">
+        <span class="marca__texto">
+          <span class="marca__nombre">La Tesela</span>
+          <span class="marca__lema">Pollería y Parrillas</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <ul class="site-nav__lista">
+          <li><a class="site-nav__link" href="index.html">Inicio</a></li>
+          <li><a class="site-nav__link" href="carta.html">Carta</a></li>
+          <li><a class="site-nav__link site-nav__carrito" href="carrito.html" aria-current="page">Carrito <span class="contador-carrito contador-carrito--vacio" aria-live="polite">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- [C12] HTML semántico: header, nav, main, section, aside y footer -->
+  <main id="contenido">
+    <!-- carrito: lista editable, resumen con cupones y formulario de pedido -->
+    <section class="seccion seccion--compacta" aria-labelledby="carrito-titulo">
+      <div class="contenedor">
+        <header class="cabecera-pagina">
+          <h1 id="carrito-titulo">Tu pedido</h1>
+          <p>Revisa tus productos, aplica un cupón y confirma. El total se actualiza al instante.</p>
+        </header>
+
+        <div class="confirmacion" id="confirmacion" role="status" tabindex="-1" hidden>
+          <h2 class="confirmacion__titulo">¡Pedido confirmado!</h2>
+          <p class="confirmacion__numero">Número de pedido <strong id="confirmacion-numero">#0000</strong></p>
+          <p id="confirmacion-detalle">Tu pedido está en camino a la cocina.</p>
+          <a class="boton boton--primario" href="carta.html">Hacer otro pedido</a>
+        </div>
+
+        <div class="carrito-vacio" id="carrito-vacio" hidden>
+          <h2>Tu carrito está vacío</h2>
+          <p>Agrega platos, combos o bebidas desde la carta.</p>
+          <a class="boton boton--primario" href="carta.html">Ir a la carta</a>
+        </div>
+
+        <div class="carrito" id="carrito-lleno">
+          <section class="carrito__productos" aria-labelledby="productos-titulo">
+            <h2 class="carrito__titulo" id="productos-titulo">Productos</h2>
+            <ul class="lista-carrito" id="lista-carrito"></ul>
+          </section>
+
+          <aside class="resumen" aria-labelledby="resumen-titulo">
+            <h2 class="carrito__titulo" id="resumen-titulo">Resumen</h2>
+            <dl class="resumen__filas" id="resumen-filas"></dl>
+            <p class="resumen__unidades" id="resumen-unidades"></p>
+            <form class="cupon" id="form-cupon" novalidate>
+              <label class="cupon__label" for="cupon">Cupón de descuento</label>
+              <div class="cupon__fila">
+                <input class="cupon__campo" id="cupon" name="cupon" type="text" placeholder="TESELA10" autocomplete="off" aria-describedby="cupon-ayuda">
+                <button class="boton boton--secundario" type="submit">Aplicar</button>
+              </div>
+              <p class="cupon__ayuda" id="cupon-ayuda">Puedes encadenar cupones: TESELA10 BRASA5.</p>
+              <p class="cupon__aplicado" id="cupon-aplicado" aria-live="polite"></p>
+              <button class="boton-discreto" id="quitar-cupon" type="button" hidden>Quitar cupón</button>
+            </form>
+            <p class="resumen__extra" id="cremas-extra">Cremas extra: S/ 1.50</p>
+          </aside>
+
+          <section class="pedido" aria-labelledby="pedido-titulo">
+            <h2 class="carrito__titulo" id="pedido-titulo">Datos del pedido</h2>
+            <form class="form" id="form-pedido" novalidate>
+              <fieldset class="form__grupo">
+                <legend class="form__legend">¿Cómo lo quieres?</legend>
+                <div class="opciones">
+                  <label class="opcion"><input type="radio" name="modalidad" value="recojo" checked> Recojo en tienda (gratis)</label>
+                  <label class="opcion"><input type="radio" name="modalidad" value="delivery"> Delivery (S/ 6, gratis desde S/ 80)</label>
+                </div>
+                <div class="campo" id="campo-direccion" hidden>
+                  <label class="campo__label" for="direccion">Dirección de entrega</label>
+                  <input class="campo__control" id="direccion" name="direccion" type="text" autocomplete="address-line1" placeholder="Ej.: Av. Ejército 512, Yanahuara" aria-describedby="direccion-ayuda direccion-error">
+                  <p class="campo__ayuda" id="direccion-ayuda">Calle, número y una referencia.</p>
+                  <p class="campo__error" id="direccion-error" aria-live="polite"></p>
+                </div>
+                <div class="form__fila">
+                  <div class="campo">
+                    <label class="campo__label" for="hora">Hora</label>
+                    <select class="campo__control" id="hora" name="hora" aria-describedby="hora-ayuda hora-error">
+                      <option value="">Elige una hora</option>
+                      <option>13:00</option>
+                      <option>13:30</option>
+                      <option>14:00</option>
+                      <option>19:00</option>
+                      <option>19:30</option>
+                      <option>20:00</option>
+                      <option>20:30</option>
+                      <option>21:00</option>
+                    </select>
+                    <p class="campo__ayuda" id="hora-ayuda">Preparamos tu pedido para esa hora.</p>
+                    <p class="campo__error" id="hora-error" aria-live="polite"></p>
+                  </div>
+                  <div class="campo">
+                    <label class="campo__label" for="pago">Pago</label>
+                    <select class="campo__control" id="pago" name="pago" aria-describedby="pago-ayuda pago-error">
+                      <option value="">Elige cómo pagar</option>
+                      <option value="efectivo">Efectivo</option>
+                      <option value="yape">Yape o Plin</option>
+                      <option value="tarjeta">Tarjeta al recoger</option>
+                    </select>
+                    <p class="campo__ayuda" id="pago-ayuda">Pagas al recoger o al recibir.</p>
+                    <p class="campo__error" id="pago-error" aria-live="polite"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form__grupo">
+                <legend class="form__legend">Tus datos</legend>
+                <div class="campo">
+                  <label class="campo__label" for="nombre">Nombre</label>
+                  <input class="campo__control" id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej.: Rosa Quispe" aria-describedby="nombre-ayuda nombre-error">
+                  <p class="campo__ayuda" id="nombre-ayuda">Te llamaremos así cuando esté listo.</p>
+                  <p class="campo__error" id="nombre-error" aria-live="polite"></p>
+                </div>
+                <div class="form__fila">
+                  <div class="campo">
+                    <label class="campo__label" for="celular">Celular</label>
+                    <input class="campo__control" id="celular" name="celular" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel" placeholder="Ej.: 987654321" aria-describedby="celular-ayuda celular-error">
+                    <p class="campo__ayuda" id="celular-ayuda">9 dígitos, empieza con 9.</p>
+                    <p class="campo__error" id="celular-error" aria-live="polite"></p>
+                  </div>
+                  <div class="campo">
+                    <label class="campo__label" for="correo">Correo</label>
+                    <input class="campo__control" id="correo" name="correo" type="email" autocomplete="email" placeholder="Ej.: rosa@correo.com" aria-describedby="correo-ayuda correo-error">
+                    <p class="campo__ayuda" id="correo-ayuda">Te enviamos el comprobante.</p>
+                    <p class="campo__error" id="correo-error" aria-live="polite"></p>
+                  </div>
+                </div>
+                <div class="campo">
+                  <label class="campo__label" for="notas">Notas para la cocina (opcional)</label>
+                  <textarea class="campo__control" id="notas" name="notas" rows="3" maxlength="200" placeholder="Ej.: sin cebolla en la ensalada"></textarea>
+                </div>
+              </fieldset>
+
+              <div class="terminos">
+                <input id="terminos" name="terminos" type="checkbox" aria-describedby="terminos-error">
+                <label for="terminos">Acepto que La Tesela use mis datos solo para este pedido.</label>
+                <p class="campo__error" id="terminos-error" aria-live="polite"></p>
+              </div>
+              <button class="boton boton--primario boton--ancho" type="submit">Confirmar pedido</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- pie de página -->
+  <footer class="site-footer">
+    <div class="contenedor site-footer__inner">
+      <div>
+        <p class="site-footer__marca">La Tesela, pollería y parrillas</p>
+        <address class="site-footer__direccion">Yanahuara, Arequipa<br>Todos los días de 12:00 a 23:00</address>
+      </div>
+      <p class="site-footer__teselia">Pedidos con <strong>Teselia</strong></p>
+      <button class="boton-discreto" id="abrir-panel" type="button" aria-expanded="false" aria-controls="panel-eventos">Panel de eventos (tecla E)</button>
+    </div>
+    <p class="contenedor site-footer__legal"><small>Negocio ficticio. Producto Académico 3 de Diseño Web, por Juan Carlos Granda Ramos (Universidad Continental). Fotos de Unsplash.</small></p>
+  </footer>
+
+  <!-- botón volver arriba, avisos y panel de eventos -->
+  <button class="volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">↑</button>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <aside class="panel-eventos" id="panel-eventos" aria-labelledby="panel-eventos-titulo" hidden>
+    <div class="panel-eventos__cabecera">
+      <h2 class="panel-eventos__titulo" id="panel-eventos-titulo">Panel de eventos</h2>
+      <button class="panel-eventos__cerrar" id="cerrar-panel" type="button" aria-label="Cerrar el panel de eventos">×</button>
+    </div>
+    <p class="panel-eventos__ayuda">Haz clic en una tarjeta: verás por dónde pasa el evento en captura, objetivo y burbujeo.</p>
+    <ol class="panel-eventos__lista" id="panel-eventos-lista"></ol>
+  </aside>
+</body>
+</html>

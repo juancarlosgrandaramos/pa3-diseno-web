@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <!-- [C12] metadatos completos: charset, viewport, description, author, keywords, theme-color, Open Graph y favicon -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Tesela | Pollería y Parrillas en Arequipa</title>
+  <meta name="description" content="Pide pollo a la brasa, parrillas y combos de La Tesela para recoger en Yanahuara o con delivery en Arequipa. Oferta del día con cuenta regresiva.">
+  <meta name="author" content="Juan Carlos Granda Ramos">
+  <meta name="keywords" content="pollería, pollo a la brasa, parrillas, combos, delivery, Arequipa, carrito de compras, La Tesela, Teselia">
+  <meta name="theme-color" content="#c24a1e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="La Tesela | Pollería y Parrillas en Arequipa">
+  <meta property="og:description" content="Pide pollo a la brasa, parrillas y combos de La Tesela para recoger en Yanahuara o con delivery en Arequipa. Oferta del día con cuenta regresiva.">
+  <meta property="og:locale" content="es_PE">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- tipografías y estilos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- scripts clásicos con defer (funcionan con doble clic, sin servidor); el orden importa -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/modelos.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="cargando" data-pagina="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- barra de progreso de lectura (se llena al bajar) -->
+  <progress class="progreso-lectura" id="progreso-lectura" max="100" value="0" aria-label="Progreso de lectura"></progress>
+
+  <!-- encabezado: marca, menú y contador del carrito -->
+  <header class="site-header">
+    <div class="contenedor site-header__inner">
+      <a class="marca" href="index.html">
+        <img class="marca__logo" src="img/favicon.svg" alt="" width="40" height="40">
+        <span class="marca__texto">
+          <span class="marca__nombre">La Tesela</span>
+          <span class="marca__lema">Pollería y Parrillas</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <ul class="site-nav__lista">
+          <li><a class="site-nav__link" href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="site-nav__link" href="carta.html">Carta</a></li>
+          <li><a class="site-nav__link site-nav__carrito" href="carrito.html">Carrito <span class="contador-carrito contador-carrito--vacio" aria-live="polite">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- [C12] HTML semántico: header, nav, main, section, aside y footer -->
+  <main id="contenido">
+    <!-- portada con la foto de la brasa -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <img class="hero__img" src="img/hero-brasa.webp" alt="Carbón encendido con llamas dentro de una parrilla negra" width="1600" height="900" fetchpriority="high">
+      <div class="contenedor hero__contenido">
+        <p class="estado-local" id="estado-local">Abierto todos los días de 12:00 a 23:00</p>
+        <h1 class="hero__titulo" id="hero-titulo">Pollo a la brasa y parrillas, listos para llevar.</h1>
+        <p class="hero__texto">Pide en línea y recoge en Yanahuara sin hacer cola, o pídelo por delivery en Arequipa.</p>
+        <div class="hero__acciones">
+          <a class="boton boton--primario" href="carta.html">Ver la carta</a>
+          <a class="boton boton--claro" href="#oferta">Oferta del día</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- oferta del día con cuenta regresiva hasta medianoche -->
+    <section class="seccion" id="oferta" aria-labelledby="oferta-titulo">
+      <div class="contenedor">
+        <div class="oferta">
+          <img class="oferta__img" id="oferta-img" src="img/combo-brasa-dos.webp" alt="Pollo asado trozado con brócoli, tomate y puré de papas" width="800" height="600">
+          <div class="oferta__cuerpo">
+            <h2 class="oferta__etiqueta" id="oferta-titulo">Oferta del día</h2>
+            <h3 class="oferta__nombre" id="oferta-nombre">Combo Brasa para dos</h3>
+            <p class="oferta__descripcion" id="oferta-descripcion">Medio pollo a la brasa con chicha morada.</p>
+            <p class="precio precio--grande">
+              <span class="precio__actual" id="oferta-precio">S/ 39.42</span>
+              <s class="precio__antes" id="oferta-antes">S/ 43.80</s>
+            </p>
+            <p class="oferta__reloj">Termina en <time class="cuenta-regresiva" id="cuenta-regresiva" datetime="PT0S">--:--:--</time></p>
+            <button class="boton boton--primario" id="oferta-agregar" type="button">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- platos destacados: los arma app.js desde data.js -->
+    <section class="seccion seccion--alterna" aria-labelledby="destacados-titulo">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <h2 id="destacados-titulo">Los más pedidos</h2>
+          <p>Lo que más sale de la brasa esta semana.</p>
+        </header>
+        <div class="grilla" id="destacados">
+          <div class="tarjeta tarjeta--skeleton" aria-hidden="true"><div class="skeleton skeleton--img"></div><div class="skeleton skeleton--linea"></div><div class="skeleton skeleton--linea skeleton--corta"></div></div>
+          <div class="tarjeta tarjeta--skeleton" aria-hidden="true"><div class="skeleton skeleton--img"></div><div class="skeleton skeleton--linea"></div><div class="skeleton skeleton--linea skeleton--corta"></div></div>
+          <div class="tarjeta tarjeta--skeleton" aria-hidden="true"><div class="skeleton skeleton--img"></div><div class="skeleton skeleton--linea"></div><div class="skeleton skeleton--linea skeleton--corta"></div></div>
+          <div class="tarjeta tarjeta--skeleton" aria-hidden="true"><div class="skeleton skeleton--img"></div><div class="skeleton skeleton--linea"></div><div class="skeleton skeleton--linea skeleton--corta"></div></div>
+        </div>
+        <p class="seccion__mas"><a class="enlace-flecha" href="carta.html">Ver toda la carta</a></p>
+      </div>
+    </section>
+
+    <!-- cómo pedir: tres pasos en orden -->
+    <section class="seccion" aria-labelledby="pasos-titulo">
+      <div class="contenedor">
+        <header class="seccion__cabecera">
+          <h2 id="pasos-titulo">Pedir es así de simple</h2>
+        </header>
+        <ol class="pasos">
+          <li class="pasos__item">
+            <h3>Arma tu pedido</h3>
+            <p>Elige platos, combos y bebidas en la carta. El total se actualiza solo.</p>
+          </li>
+          <li class="pasos__item">
+            <h3>Aplica tu cupón</h3>
+            <p>Con TESELA10 tienes 10 % de descuento, y puedes sumarle otros cupones.</p>
+          </li>
+          <li class="pasos__item">
+            <h3>Recoge o recibe</h3>
+            <p>Te damos un número de pedido. La cocina lo recibe al instante gracias a Teselia.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- pie de página -->
+  <footer class="site-footer">
+    <div class="contenedor site-footer__inner">
+      <div>
+        <p class="site-footer__marca">La Tesela, pollería y parrillas</p>
+        <address class="site-footer__direccion">Yanahuara, Arequipa<br>Todos los días de 12:00 a 23:00</address>
+      </div>
+      <p class="site-footer__teselia">Pedidos con <strong>Teselia</strong></p>
+      <button class="boton-discreto" id="abrir-panel" type="button" aria-expanded="false" aria-controls="panel-eventos">Panel de eventos (tecla E)</button>
+    </div>
+    <p class="contenedor site-footer__legal"><small>Negocio ficticio. Producto Académico 3 de Diseño Web, por Juan Carlos Granda Ramos (Universidad Continental). Fotos de Unsplash.</small></p>
+  </footer>
+
+  <!-- botón volver arriba, avisos y panel de eventos -->
+  <button class="volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">↑</button>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <aside class="panel-eventos" id="panel-eventos" aria-labelledby="panel-eventos-titulo" hidden>
+    <div class="panel-eventos__cabecera">
+      <h2 class="panel-eventos__titulo" id="panel-eventos-titulo">Panel de eventos</h2>
+      <button class="panel-eventos__cerrar" id="cerrar-panel" type="button" aria-label="Cerrar el panel de eventos">×</button>
+    </div>
+    <p class="panel-eventos__ayuda">Haz clic en una tarjeta: verás por dónde pasa el evento en captura, objetivo y burbujeo.</p>
+    <ol class="panel-eventos__lista" id="panel-eventos-lista"></ol>
+  </aside>
+</body>
+</html>
